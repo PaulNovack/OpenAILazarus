@@ -1,0 +1,251 @@
+object Form1: TForm1
+  Left = -1850
+  Height = 1016
+  Top = 54
+  Width = 1850
+  Caption = 'Form1'
+  ClientHeight = 1016
+  ClientWidth = 1850
+  OnCreate = FormCreate
+  LCLVersion = '3.8.0.0'
+  object Memo1: TMemo
+    Left = 256
+    Height = 784
+    Top = 120
+    Width = 440
+    ScrollBars = ssVertical
+    TabOrder = 1
+    OnChange = Memo1Change
+  end
+  object Memo2: TMemo
+    Left = 704
+    Height = 824
+    Top = 88
+    Width = 640
+    ScrollBars = ssAutoVertical
+    TabOrder = 2
+  end
+  object Label1: TLabel
+    Left = 32
+    Height = 1
+    Top = 8
+    Width = 1
+    Visible = False
+    OnClick = Label1Click
+  end
+  object EditMaxTokens: TEdit
+    Left = 32
+    Height = 21
+    Top = 33
+    Width = 64
+    TabOrder = 3
+    Text = '4096'
+  end
+  object EditTemperature: TEdit
+    Left = 112
+    Height = 21
+    Top = 33
+    Width = 48
+    TabOrder = 4
+    Text = '0'
+  end
+  object Button2: TButton
+    Left = 1728
+    Height = 33
+    Top = 0
+    Width = 112
+    Caption = 'Get Models List'
+    TabOrder = 5
+    OnClick = Button2Click
+  end
+  object FileListBox1: TFileListBox
+    Left = 16
+    Height = 464
+    Top = 128
+    Width = 232
+    Directory = '/home/pnovack/2025-code/OpenAILazChat'
+    ItemHeight = 0
+    OnDblClick = FileListBox1DblClick
+    TabOrder = 6
+  end
+  object DirectoryEdit1: TDirectoryEdit
+    Left = 16
+    Height = 21
+    Top = 64
+    Width = 352
+    Directory = '/Users/paulnovack/git/fu/application/models'
+    ShowHidden = False
+    ButtonWidth = 23
+    NumGlyphs = 1
+    MaxLength = 0
+    TabOrder = 7
+    OnChange = DirectoryEdit1Change
+    Text = '/Users/paulnovack/git/fu/application/models'
+  end
+  object Memo3: TMemo
+    Left = 1352
+    Height = 528
+    Top = 384
+    Width = 486
+    ScrollBars = ssVertical
+    TabOrder = 8
+  end
+  object Button5: TButton
+    Left = 952
+    Height = 30
+    Top = 28
+    Width = 128
+    Caption = 'Reset Conversation'
+    TabOrder = 9
+    OnClick = Button5Click
+  end
+  object Button7: TButton
+    Left = 1496
+    Height = 30
+    Top = 32
+    Width = 136
+    Caption = 'GetClassName'
+    TabOrder = 10
+    OnClick = Button7Click
+  end
+  object ClassNameEdit: TEdit
+    Left = 1656
+    Height = 21
+    Top = 37
+    Width = 184
+    TabOrder = 11
+  end
+  object Button1: TButton
+    Left = 760
+    Height = 20
+    Top = 32
+    Width = 160
+    Caption = 'Get LLM Response'
+    TabOrder = 0
+    OnClick = Button1Click
+  end
+  object Memo4: TMemo
+    Left = 1352
+    Height = 224
+    Top = 136
+    Width = 486
+    Lines.Strings = (
+      'You are an expert coding tool and framework conversion assistant.'
+      'Answer as concisely as possible the complete code, with no extraneous comments.'
+      'Provide the complete solution. I am going to provide a codeignitor model.'
+      'Just respond then that you got the model.'
+      'When I ask "entity?" give me the complete symfony entity code with all code ignitor functions translated to their symfony equivalents with no comments just the complete code. No placeholders. '
+      'When I ask "repository?" give me the complete symfony repository  code with all code ignitor functions translated to their symfony equivalents no comments just the complete code, No Placeholders.'
+      '  '
+    )
+    TabOrder = 12
+    OnChange = Memo4Change
+    OnKeyUp = Memo4KeyUp
+  end
+  object Label2: TLabel
+    Left = 1352
+    Height = 15
+    Top = 67
+    Width = 89
+    Caption = 'System Prompt'
+    Color = clHighlightText
+    Font.CharSet = ANSI_CHARSET
+    Font.Height = -13
+    Font.Name = 'Arial'
+    ParentColor = False
+    ParentFont = False
+  end
+  object Label3: TLabel
+    Left = 704
+    Height = 16
+    Top = 69
+    Width = 184
+    Caption = 'Question and Response Memo'
+  end
+  object Label4: TLabel
+    Left = 1352
+    Height = 16
+    Top = 368
+    Width = 140
+    Caption = 'JSON Sent to ChatGPT'
+  end
+  object Label5: TLabel
+    Left = 256
+    Height = 16
+    Top = 104
+    Width = 151
+    Caption = 'Code / Text To Send LLM'
+  end
+  object Label6: TLabel
+    Left = 16
+    Height = 16
+    Top = 112
+    Width = 163
+    Caption = 'Selected Directory File List'
+  end
+  object Button3: TButton
+    Left = 960
+    Height = 25
+    Top = 64
+    Width = 280
+    Caption = 'Clear Question and Response Memo Text'
+    TabOrder = 13
+    OnClick = Button3Click
+  end
+  object ModelCombo: TComboBox
+    Left = 480
+    Height = 20
+    Top = 32
+    Width = 206
+    DropDownCount = 35
+    ItemHeight = 18
+    TabOrder = 14
+    Text = 'gpt-4o-mini'
+  end
+  object Label7: TLabel
+    Left = 432
+    Height = 16
+    Top = 36
+    Width = 41
+    Caption = 'Model:'
+  end
+  object PromptCombo: TComboBox
+    Left = 1352
+    Height = 20
+    Top = 80
+    Width = 486
+    ItemHeight = 18
+    TabOrder = 15
+    Text = 'PromptCombo'
+    OnChange = PromptComboChange
+  end
+  object UpdatePromptButton: TButton
+    Left = 1352
+    Height = 25
+    Top = 104
+    Width = 160
+    Caption = 'Update Prompt'
+    TabOrder = 16
+    Visible = False
+    OnClick = UpdatePromptButtonClick
+    OnKeyUp = UpdatePromptButtonKeyUp
+  end
+  object SaveJsonButton: TButton
+    Left = 1752
+    Height = 25
+    Top = 103
+    Width = 75
+    Caption = 'Save Json'
+    TabOrder = 17
+    OnClick = SaveJsonButtonClick
+  end
+  object NewPromptButton: TButton
+    Left = 1520
+    Height = 25
+    Top = 104
+    Width = 112
+    Caption = 'New Prompt'
+    TabOrder = 18
+    OnClick = NewPromptButtonClick
+  end
+end
